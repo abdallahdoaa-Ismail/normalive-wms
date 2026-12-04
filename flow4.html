@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NormaLive-WHS mockup – flow 4</title>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#15803d}
+@keyframes flpop{0%{opacity:0;transform:translateY(18px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes flglow{0%{box-shadow:0 0 0 0 rgba(249,115,22,.55)}70%{box-shadow:0 0 0 14px rgba(249,115,22,0)}100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}}
+.fl-on{animation:flpop .5s cubic-bezier(.2,.8,.2,1) both}
+.fl-off{opacity:.13;filter:grayscale(1)}
+.fl-path{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:start}
+.fl-step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:0 6px;transition:opacity .3s,filter .3s}
+.fl-step::before{content:'';position:absolute;top:44px;inset-inline-start:calc(50% + 52px);inset-inline-end:calc(-50% + 52px);height:4px;border-radius:2px;background:#d6dae1}
+.fl-step:last-child::before{display:none}
+.fl-step.fl-link::before{background:var(--tint)}
+.fl-dot{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 10px 24px rgba(15,27,51,.16)}
+.fl-dec{width:72px;height:72px;margin:8px;border-radius:18px;transform:rotate(45deg);background:#f97316}
+.fl-dec svg{transform:rotate(-45deg)}
+.fl-step.fl-on .fl-dec{animation:flglow 1.6s ease-out .5s 2}
+.fl-txt{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.fl-tile{transition:transform .2s,box-shadow .2s}
+.fl-tile:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(15,27,51,.18)}
+.fl-btn:hover{filter:brightness(1.08)}
+.fl-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.fl-arrow{display:flex}
+@media (max-width: 860px){
+ .fl-path{grid-template-columns:1fr;gap:18px}
+ .fl-step{flex-direction:row;text-align:start;align-items:center;gap:16px;padding:0}
+ .fl-step::before{top:70px;bottom:-16px;inset-inline-start:30px;inset-inline-end:auto;width:4px;height:auto}
+ .fl-dot{width:64px;height:64px}
+ .fl-dec{width:52px;height:52px;margin:6px;border-radius:14px}
+ .fl-txt{align-items:flex-start}
+ .fl-row{grid-template-columns:1fr}
+}
+</style>
+
+<style>#dc-root{min-height:100vh}#dc-root>div{min-height:100vh !important}</style>
+<script src="preact.min.js"></script>
+<script src="runtime.js"></script>
+</head>
+<body>
+<div id="dc-root"></div>
+
+<script>window.__DC_TPL = [{"t":"div","a":{"dir":"{{dir}}","style":"min-height: 100%; box-sizing: border-box; background: {{bg}}; font-family: Inter, 'IBM Plex Sans Arabic', system-ui, sans-serif; color: #111827; display: flex; flex-direction: column"},"c":[" ",{"t":"div","a":{"style":"background: #0f1b33; color: #ffffff; padding: 0 clamp(16px, 4vw, 48px); min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px"},"c":[" ",{"t":"a","a":{"href":"index.html","style":"display: flex; align-items: baseline; gap: 6px; color: #ffffff; text-decoration: none"},"c":[" ",{"t":"span","a":{"style":"font-size: 24px; font-weight: 700; letter-spacing: -0.5px"},"c":["N",{"t":"span","a":{"style":"color: #22c55e"},"c":["o"]},"rma"]}," ",{"t":"span","a":{"style":"font-size: 13px; font-weight: 600; color: #86efac"},"c":["LIVE-WHS"]}," "]}," ",{"t":"div","a":{"style":"display: flex; align-items: center; gap: 14px"},"c":[" ",{"t":"a","a":{"href":"{{backHref}}","style":"color: #cbd5e1; font-size: 14px; font-weight: 600; text-decoration: none"},"c":["{{t.back}}"]}," ",{"t":"button","a":{"type":"button","onClick":"{{toggleLang}}","style":"background: transparent; color: #ffffff; border: 1px solid #3b4a6b; border-radius: 8px; height: 38px; padding: 0 14px; font: inherit; font-weight: 600; cursor: pointer"},"c":["{{t.langBtn}}"]}," "]}," "]}," ",{"t":"div","a":{"style":"padding: clamp(24px, 5vw, 52px) clamp(16px, 4vw, 48px) 48px; display: flex; flex-direction: column; gap: clamp(28px, 5vw, 48px); max-width: 1320px; width: 100%; box-sizing: border-box; margin: 0 auto; flex-grow: 1"},"c":[" ",{"t":"div","a":{"style":"display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px"},"c":[" ",{"t":"div","a":{"style":"display: flex; align-items: center; gap: 18px; min-width: 0"},"c":[" ",{"t":"span","a":{"style":"{{iconBox}}"},"c":[{"t":"svg","a":{"width":"36","height":"36","viewBox":"0 0 24 24","fill":"none","stroke":"#ffffff","stroke-width":"1.9","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},"c":[{"t":"path","a":{"d":"{{icon}}"}}]}]}," ",{"t":"span","a":{"style":"display: flex; flex-direction: column; gap: 4px; min-width: 0"},"c":[" ",{"t":"span","a":{"style":"{{kickerStyle}}"},"c":["{{t.kicker}}"]}," ",{"t":"span","a":{"style":"font-size: clamp(28px, 4.5vw, 44px); font-weight: 800; letter-spacing: -1px; line-height: 1.1"},"c":["{{name}}"]}," ",{"t":"span","a":{"style":"font-size: clamp(15px, 2vw, 18px); color: #4b5563"},"c":["{{tag}}"]}," "]}," "]}," ",{"t":"sc-if","a":{"value":"{{notPresenting}}","hint-placeholder-val":"{{ true }}"},"c":[" ",{"t":"button","a":{"type":"button","class":"fl-btn","onClick":"{{startPresent}}","style":"{{presentBtn}}"},"c":[" ",{"t":"svg","a":{"width":"18","height":"18","viewBox":"0 0 24 24","fill":"#ffffff","aria-hidden":"true"},"c":[{"t":"path","a":{"d":"M6 3l14 9-14 9z"}}]}," {{t.present}} "]}," "]}," "]}," ",{"t":"div","a":{"style":"background: #ffffff; border-radius: 24px; padding: clamp(24px, 4vw, 44px) clamp(16px, 3vw, 32px); box-shadow: 0 10px 30px rgba(15,27,51,0.08)"},"c":[" ",{"t":"div","a":{"class":"fl-path"},"c":[" ",{"t":"sc-for","a":{"list":"{{steps}}","as":"s","hint-placeholder-count":"6"},"c":[" ",{"t":"div","a":{"class":"{{s.cls}}","style":"{{s.style}}"},"c":[" ",{"t":"sc-if","a":{"value":"{{s.dec}}","hint-placeholder-val":"{{ false }}"},"c":[" ",{"t":"span","a":{"class":"fl-dot fl-dec"},"c":[{"t":"svg","a":{"width":"34","height":"34","viewBox":"0 0 24 24","fill":"none","stroke":"#ffffff","stroke-width":"2.6","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},"c":[{"t":"path","a":{"d":"{{s.icon}}"}}]}]}," "]}," ",{"t":"sc-if","a":{"value":"{{s.notDec}}","hint-placeholder-val":"{{ true }}"},"c":[" ",{"t":"span","a":{"class":"fl-dot","style":"{{s.dotStyle}}"},"c":[{"t":"svg","a":{"width":"36","height":"36","viewBox":"0 0 24 24","fill":"none","stroke":"#ffffff","stroke-width":"1.9","stroke-linecap":"round","stroke-linejoin":"round","aria-hidden":"true"},"c":[{"t":"path","a":{"d":"{{s.icon}}"}}]}]}," "]}," ",{"t":"span","a":{"class":"fl-txt"},"c":[" ",{"t":"span","a":{"style":"{{s.numStyle}}"},"c":["{{s.num}}"]}," ",{"t":"span","a":{"style":"{{s.titleStyle}}"},"c":["{{s.title}}"]}," ",{"t":"span","a":{"style":"display: flex; align-items: center; gap: 6px; font-size: 13px; color: #4b5563; font-weight: 600"},"c":[" ",{"t":"span","a":{"style":"{{s.roleDot}}"}},"{{s.role}} "]}," ",{"t":"sc-if","a":{"value":"{{s.sys}}","hint-placeholder-val":"{{ false }}"},"c":[" ",{"t":"span","a":{"style":"background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; white-space: nowrap"},"c":["{{s.sys}}"]}," "]}," "]}," "]}," "]}," "]}," "]}," ",{"t":"sc-if","a":{"value":"{{presenting}}","hint-placeholder-val":"{{ false }}"},"c":[" ",{"t":"div","a":{"style":"display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px"},"c":[" ",{"t":"button","a":{"type":"button","onClick":"{{prevStep}}","disabled":"{{atStart}}","style":"background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 12px; height: 48px; padding: 0 18px; font: inherit; font-weight: 700; cursor: pointer"},"c":["{{t.prev}}"]}," ",{"t":"span","a":{"style":"font-size: 15px; font-weight: 700; color: #374151; min-width: 70px; text-align: center"},"c":["{{counter}}"]}," ",{"t":"sc-if","a":{"value":"{{notAtEnd}}","hint-placeholder-val":"{{ true }}"},"c":[" ",{"t":"button","a":{"type":"button","class":"fl-btn","onClick":"{{nextStep}}","style":"{{nextBtn}}"},"c":["{{t.next}}"]}," "]}," ",{"t":"sc-if","a":{"value":"{{atEnd}}","hint-placeholder-val":"{{ false }}"},"c":[" ",{"t":"a","a":{"href":"{{nextFile}}","class":"fl-btn","style":"{{nextBtnLink}}"},"c":["{{nextLabel}}"]}," "]}," ",{"t":"button","a":{"type":"button","onClick":"{{stopPresent}}","style":"background: transparent; color: #4b5563; border: none; height: 48px; padding: 0 12px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline"},"c":["{{t.showAll}}"]}," "]}," ",{"t":"span","a":{"style":"text-align: center; font-size: 13px; color: #6b7280; margin-top: -28px"},"c":["{{t.keys}}"]}," "]}," ",{"t":"div","a":{"style":"display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: auto"},"c":[" ",{"t":"a","a":{"href":"{{prevFile}}","style":"color: #374151; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 4px"},"c":["{{prevLabel}}"]}," ",{"t":"a","a":{"href":"{{app}}","class":"fl-btn","style":"{{appBtn}}"},"c":["{{appLabel}}"]}," ",{"t":"a","a":{"href":"{{nextFile}}","style":"color: #374151; text-decoration: none; font-weight: 700; font-size: 15px; padding: 12px 4px"},"c":["{{nextLabel}}"]}," "]}," "]}," "]}];</script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { lang: 'en', presenting: false, shown: 6 };
+    this.onKey = (e) => {
+      if (!this.state.presenting) return;
+      const fwd = this.state.lang === 'ar' ? 'ArrowLeft' : 'ArrowRight';
+      const back = this.state.lang === 'ar' ? 'ArrowRight' : 'ArrowLeft';
+      if (e.key === fwd || e.key === ' ' || e.key === 'Enter') { e.preventDefault(); this.setState({ shown: Math.min(6, this.state.shown + 1) }); }
+      else if (e.key === back) { e.preventDefault(); this.setState({ shown: Math.max(1, this.state.shown - 1) }); }
+      else if (e.key === 'Escape') { this.setState({ presenting: false, shown: 6 }); }
+    };
+  }
+  componentDidMount() { window.addEventListener('keydown', this.onKey); }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  renderVals() {
+    const IDX = 3;
+    const L = this.state.lang; const ar = L === 'ar';
+    const ROLE = { sup: '#2563eb', scan: '#16a34a', drv: '#d97706', mgr: '#7c3aed', norma: '#0d9488', wms: '#475569' };
+    const RN = {
+      en: { sup: 'Supervisor', scan: 'Scanner user', drv: 'Driver', mgr: 'Manager', norma: 'Norma user', wms: 'WMS · automatic' },
+      ar: { sup: 'المشرف', scan: 'مستخدم الماسح', drv: 'السائق', mgr: 'المدير', norma: 'مستخدم Norma', wms: 'WMS · تلقائي' }
+    }[L];
+    const FL = [{"tint": "#2563eb", "icon": "M21 8l-9-5-9 5 9 5 9-5z M3 8v8l9 5 9-5V8 M12 13v8", "file": "flow1.html", "app": "scanner.html", "appEn": "Scanner app", "appAr": "تطبيق الماسح", "nameEn": "Receiving and putaway", "nameAr": "الاستلام والتخزين", "tagEn": "From the dock to the bin", "tagAr": "من الرصيف إلى الموقع", "steps": [{"icon": "M6 2h9l3 3v17H6z M9 8h6 M9 12h6 M9 16h4", "role": "sup", "dec": false, "en": "PO arrives", "ar": "وصول أمر الشراء", "sys": "F&O → WMS"}, {"icon": "M3 7V4h3 M18 4h3v3 M21 17v3h-3 M6 20H3v-3 M7 8v8 M10 8v8 M13 8v8 M16 8v8", "role": "scan", "dec": false, "en": "Scan pallet", "ar": "مسح الطبلية", "sys": null}, {"icon": "M20 6L9 17l-5-5", "role": "wms", "dec": false, "en": "Line complete", "ar": "اكتمال السطر", "sys": "WMS → F&O"}, {"icon": "M3 4h18 M3 12h18 M3 20h18 M5 4v16 M19 4v16", "role": "scan", "dec": false, "en": "Put away", "ar": "التخزين", "sys": null}, {"icon": "M12 7v6 M12 16.5h.01", "role": "sup", "dec": true, "en": "Difference? Supervisor decides", "ar": "فرق؟ المشرف يقرر", "sys": null}, {"icon": "M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z M9 12l2 2 4-4", "role": "sup", "dec": false, "en": "QC release", "ar": "إفراج الجودة", "sys": null}]}, {"tint": "#16a34a", "icon": "M1 5h13v11H1z M14 9h4l3 3v4h-7 M5.5 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z M17.5 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z", "file": "flow2.html", "app": "supervisor.html", "appEn": "Supervisor app", "appAr": "تطبيق المشرف", "nameEn": "Picking and loading", "nameAr": "التجهيز والتحميل", "tagEn": "From the trip plan to the truck", "tagAr": "من خطة الرحلة إلى الشاحنة", "steps": [{"icon": "M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01", "role": "norma", "dec": false, "en": "Trip released", "ar": "إرسال الرحلة", "sys": "Norma → WMS"}, {"icon": "M9 3h6v3H9z M7 5H5v16h14V5h-2 M9 12h6 M9 16h4", "role": "wms", "dec": false, "en": "Pick lists by departure", "ar": "قوائم حسب المغادرة", "sys": null}, {"icon": "M3 7V4h3 M18 4h3v3 M21 17v3h-3 M6 20H3v-3 M7 8v8 M10 8v8 M13 8v8 M16 8v8", "role": "scan", "dec": false, "en": "Scan and pick", "ar": "مسح وتجهيز", "sys": null}, {"icon": "M12 7v6 M12 16.5h.01", "role": "sup", "dec": true, "en": "Shortage? Supervisor decides", "ar": "نقص؟ المشرف يقرر", "sys": null}, {"icon": "M1 5h13v11H1z M14 9h4l3 3v4h-7 M5.5 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z M17.5 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z", "role": "drv", "dec": false, "en": "Driver scans load", "ar": "السائق يمسح الحمولة", "sys": null}, {"icon": "M6 3l14 9-14 9z", "role": "drv", "dec": false, "en": "Start trip", "ar": "بدء الرحلة", "sys": "WMS → Norma"}]}, {"tint": "#7c3aed", "icon": "M9 3h6v3H9z M7 5H5v16h14V5h-2 M9 12h6 M9 16h4", "file": "flow3.html", "app": "scanner.html", "appEn": "Scanner app", "appAr": "تطبيق الماسح", "nameEn": "Stock counts", "nameAr": "جرد المخزون", "tagEn": "Honest stock, every day", "tagAr": "مخزون دقيق كل يوم", "steps": [{"icon": "M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4", "role": "sup", "dec": false, "en": "Plan the count", "ar": "تخطيط الجرد", "sys": null}, {"icon": "M3 3l18 18 M10.6 10.6a2 2 0 002.8 2.8 M9.9 5.1A10 10 0 0122 12a17 17 0 01-2.2 3.2 M6.6 6.6A17 17 0 002 12s4 7 10 7a9 9 0 005.4-1.6", "role": "scan", "dec": false, "en": "Blind count", "ar": "جرد أعمى", "sys": null}, {"icon": "M17 2l4 4-4 4 M3 11V9a3 3 0 013-3h15 M7 22l-4-4 4-4 M21 13v2a3 3 0 01-3 3H3", "role": "scan", "dec": false, "en": "Recount", "ar": "إعادة العد", "sys": null}, {"icon": "M12 7v6 M12 16.5h.01", "role": "sup", "dec": true, "en": "Difference? Supervisor decides", "ar": "فرق؟ المشرف يقرر", "sys": null}, {"icon": "M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2 M9 11a4 4 0 100-8 4 4 0 000 8z M16 11l2 2 4-4", "role": "mgr", "dec": false, "en": "Manager approves", "ar": "موافقة المدير", "sys": null}, {"icon": "M20 6L9 17l-5-5", "role": "wms", "dec": false, "en": "Stock corrected", "ar": "تصحيح المخزون", "sys": "WMS → F&O"}]}, {"tint": "#dc2626", "icon": "M12 3L2 21h20z M12 9v5 M12 17h.01", "file": "flow4.html", "app": "scanner.html", "appEn": "Scanner app", "appAr": "تطبيق الماسح", "nameEn": "Bin issues and quarantine", "nameAr": "مشاكل المواقع والحجر", "tagEn": "Problems reported in two taps", "tagAr": "الإبلاغ عن المشكلة بضغطتين", "steps": [{"icon": "M12 3L2 21h20z M12 9v5 M12 17h.01", "role": "scan", "dec": false, "en": "Report bin issue", "ar": "الإبلاغ عن موقع", "sys": null}, {"icon": "M12 7v6 M12 16.5h.01", "role": "sup", "dec": true, "en": "Supervisor decides", "ar": "المشرف يقرر", "sys": null}, {"icon": "M4 12h16 M16 8l4 4-4 4 M8 8l-4 4 4 4", "role": "scan", "dec": false, "en": "Move stock", "ar": "نقل المخزون", "sys": null}, {"icon": "M5 11h14v10H5z M8 11V7a4 4 0 017.5-2", "role": "sup", "dec": false, "en": "Repair and unblock", "ar": "إصلاح وفك الحجب", "sys": null}, {"icon": "M12 22a10 10 0 100-20 10 10 0 000 20z M5 5l14 14", "role": "sup", "dec": false, "en": "Quarantine batch", "ar": "حجر الدفعة", "sys": "WMS → F&O"}, {"icon": "M3 6h18 M8 6V4h8v2 M6 6l1 15h10l1-15", "role": "mgr", "dec": false, "en": "Disposal approval", "ar": "موافقة الإتلاف", "sys": null}]}, {"tint": "#d97706", "icon": "M9 14L4 9l5-5 M4 9h11a5 5 0 010 10h-3", "file": "flow5.html", "app": "scanner.html", "appEn": "Scanner app", "appAr": "تطبيق الماسح", "nameEn": "Returns", "nameAr": "المرتجعات", "tagEn": "Every item back and accounted for", "tagAr": "كل صنف يعود ويُحسب", "steps": [{"icon": "M4 22V4 M4 4h12l-2 4 2 4H4", "role": "norma", "dec": false, "en": "Trip closed", "ar": "إغلاق الرحلة", "sys": "Norma → WMS"}, {"icon": "M9 14L4 9l5-5 M4 9h11a5 5 0 010 10h-3", "role": "scan", "dec": false, "en": "Scan returns", "ar": "مسح المرتجعات", "sys": "WMS → F&O"}, {"icon": "M1 5h13v11H1z M14 9h4l3 3v4h-7 M5.5 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z M17.5 19.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z", "role": "scan", "dec": false, "en": "Vehicle checked empty", "ar": "المركبة فارغة", "sys": null}, {"icon": "M12 7v6 M12 16.5h.01", "role": "sup", "dec": true, "en": "Difference? Supervisor decides", "ar": "فرق؟ المشرف يقرر", "sys": null}, {"icon": "M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2 M9 11a4 4 0 100-8 4 4 0 000 8z M16 11l2 2 4-4", "role": "mgr", "dec": false, "en": "Write-off approval", "ar": "موافقة الشطب", "sys": null}, {"icon": "M20 6L9 17l-5-5", "role": "wms", "dec": false, "en": "Vehicle available", "ar": "المركبة متاحة", "sys": "WMS → Norma"}]}];
+    const f = FL[IDX];
+    const prev = FL[(IDX + 4) % 5], next = FL[(IDX + 1) % 5];
+    const { presenting, shown } = this.state;
+    const T = ar ? {
+      langBtn: 'EN', back: 'خريطة العمليات →', kicker: 'العملية ' + (IDX + 1) + ' من 5', present: 'عرض خطوة بخطوة',
+      prev: '→ السابق', next: 'الخطوة التالية ←', showAll: 'إظهار الكل', keys: 'لوحة المفاتيح: الأسهم أو المسافة للتنقل، Esc للخروج'
+    } : {
+      langBtn: 'عربي', back: '← Flow map', kicker: 'FLOW ' + (IDX + 1) + ' OF 5', present: 'Present step by step',
+      prev: '← Back', next: 'Next step →', showAll: 'Show all', keys: 'Keyboard: arrows or space to move, Esc to exit'
+    };
+    const steps = f.steps.map((s, i) => {
+      const on = !presenting || i < shown;
+      const linkOn = !presenting ? true : i + 1 < shown;
+      return {
+        dec: s.dec, notDec: !s.dec, icon: s.icon, num: String(i + 1), sys: s.sys || '',
+        title: ar ? s.ar : s.en, role: RN[s.role],
+        cls: 'fl-step ' + (on ? 'fl-on' : 'fl-off') + (linkOn ? ' fl-link' : ''),
+        style: '--tint: ' + f.tint + '; animation-delay: ' + (presenting ? 0 : 0.12 * i) + 's',
+        dotStyle: 'background: ' + f.tint,
+        numStyle: 'font-size: 12px; font-weight: 800; letter-spacing: 0.6px; color: ' + (s.dec ? '#ea580c' : f.tint),
+        titleStyle: 'font-size: clamp(16px, 1.6vw, 18px); font-weight: 800; line-height: 1.25; color: ' + (s.dec ? '#c2410c' : '#111827'),
+        roleDot: 'width: 10px; height: 10px; border-radius: 999px; flex: none; background: ' + ROLE[s.role]
+      };
+    });
+    const btn = (bg) => 'display: inline-flex; align-items: center; gap: 10px; background: ' + bg + '; color: #ffffff; border: none; border-radius: 14px; height: 52px; padding: 0 22px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; box-shadow: 0 8px 20px rgba(15,27,51,0.18)';
+    return {
+      t: T, steps, icon: f.icon, dir: ar ? 'rtl' : 'ltr', backHref: 'flows.html',
+      name: ar ? f.nameAr : f.nameEn, tag: ar ? f.tagAr : f.tagEn,
+      bg: 'radial-gradient(1100px 480px at 50% -12%, ' + f.tint + '22 0%, #f1f3f6 62%)',
+      iconBox: 'width: 76px; height: 76px; border-radius: 22px; background: ' + f.tint + '; display: flex; align-items: center; justify-content: center; flex: none; box-shadow: 0 10px 24px rgba(15,27,51,0.18)',
+      kickerStyle: 'font-size: 13px; font-weight: 800; letter-spacing: 0.8px; color: ' + f.tint,
+      presentBtn: btn('#0f1b33'), nextBtn: btn(f.tint), nextBtnLink: btn(next.tint),
+      presenting, notPresenting: !presenting,
+      atStart: shown <= 1, atEnd: shown >= 6, notAtEnd: shown < 6,
+      counter: shown + ' / 6',
+      startPresent: () => this.setState({ presenting: true, shown: 1 }),
+      stopPresent: () => this.setState({ presenting: false, shown: 6 }),
+      nextStep: () => this.setState({ shown: Math.min(6, shown + 1) }),
+      prevStep: () => this.setState({ shown: Math.max(1, shown - 1) }),
+      prevFile: prev.file, nextFile: next.file, app: f.app,
+      prevLabel: ar ? '→ ' + prev.nameAr : '← ' + prev.nameEn,
+      nextLabel: ar ? next.nameAr + ' ←' : next.nameEn + ' →',
+      appLabel: ar ? 'شاهدها في النموذج: ' + f.appAr + ' ←' : 'See it in the mockup: ' + f.appEn + ' →',
+      appBtn: btn('#15803d'),
+      toggleLang: () => this.setState({ lang: ar ? 'en' : 'ar' })
+    };
+  }
+}
+
+DCBoot(Component);
+</script>
+</body>
+</html>
