@@ -1,3 +1,3 @@
-# NormaLive-WHS clickable mockup
+# Norma-WMS clickable mockup
 
 Static demo site. Open index.html.
